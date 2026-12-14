@@ -1,0 +1,77 @@
+{
+  "model_id": "326b7501d11a",
+  "model_sha256": "326b7501d11a22226165117fbbbc76c9f374e46c37d686741a94a08862c231d0",
+  "dataset_sha256": "3a28849ef2366c4b9d4e382b3fa5624a66f693c04d7fdcf43c529bbb0bb338d7",
+  "sklearn_version": "1.10.0",
+  "random_state": 42,
+  "train_samples": 133,
+  "test_samples": 45,
+  "correct": 45,
+  "accuracy": 1.0,
+  "accuracy_wilson_95": [
+    0.9213484012671117,
+    1.0
+  ],
+  "macro_f1": 1.0,
+  "baseline_accuracy": 0.4,
+  "confusion_matrix": [
+    [
+      15,
+      0,
+      0
+    ],
+    [
+      0,
+      18,
+      0
+    ],
+    [
+      0,
+      0,
+      12
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 0,
+      "label": "Класс 1",
+      "train_support": 44,
+      "test_support": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "recall_wilson_95": [
+        0.7961166989641514,
+        0.9999999999999999
+      ]
+    },
+    {
+      "class_id": 1,
+      "label": "Класс 2",
+      "train_support": 53,
+      "test_support": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "recall_wilson_95": [
+        0.8241207763533425,
+        1.0
+      ]
+    },
+    {
+      "class_id": 2,
+      "label": "Класс 3",
+      "train_support": 36,
+      "test_support": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "recall_wilson_95": [
+        0.7575059933447593,
+        1.0
+      ]
+    }
+  ],
+  "interval_method": "Two-sided 95% Wilson score interval for proportions",
+  "interval_scope": "Conditional fixed-model IID-binomial approximation; does not quantify training uncertainty or distribution shift. No interval is claimed for macro-F1."
+}
