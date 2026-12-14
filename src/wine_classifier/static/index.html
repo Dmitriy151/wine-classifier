@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wine Classifier — анализ образца</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand">W / LAB</span><span id="health">Подключение…</span></header>
+    <section class="intro">
+      <p class="eyebrow">МАШИННОЕ ОБУЧЕНИЕ · УЧЕБНЫЙ СЕРВИС</p>
+      <h1>От анализа<br>к классу вина.</h1>
+      <p>Введите 13 показателей химического анализа. Модель сравнит их с учебным
+      набором Wine и определит один из трёх классов.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel">
+        <div class="section-title"><span class="number">01</span><h2>Показатели образца</h2></div>
+        <p class="muted">Начните с готового примера или измените значения вручную.</p>
+        <div id="examples" class="examples" aria-label="Примеры из набора Wine"></div>
+        <form id="form">
+          <div id="fields" class="fields"></div>
+          <button type="submit" id="submit" disabled>Определить класс <span>↗</span></button>
+        </form>
+        <p id="error" role="alert" hidden></p>
+      </section>
+      <aside>
+        <section class="panel result" aria-live="polite">
+          <div class="section-title"><span class="number">02</span><h2>Результат модели</h2></div>
+          <div id="empty"><div class="glass">W</div><h3>Готов к анализу</h3>
+            <p class="muted">Выберите пример и нажмите «Определить класс».</p></div>
+          <div id="result" hidden>
+            <p class="eyebrow">ПРЕДСКАЗАННЫЙ КЛАСС</p><h3 id="label"></h3>
+            <div id="probabilities"></div>
+            <p class="muted small">Оценки вероятностей модели не гарантируют правильность ответа.</p>
+            <details><summary>Ответ API в JSON</summary><pre id="json"></pre></details>
+          </div>
+        </section>
+        <section class="model-info">
+          <p class="eyebrow">О МОДЕЛИ</p>
+          <h3>Logistic Regression</h3>
+          <p>Признаки масштабируются через StandardScaler, обученный только на обучающей части.</p>
+          <div class="stats"><div><strong id="accuracy">—</strong><span>accuracy на holdout</span></div>
+            <div><strong>13 → 3</strong><span>признаков → класса</span></div></div>
+          <p id="split" class="small"></p>
+          <p class="small">Небольшой учебный набор: результат не является оценкой качества вина
+          и не подтверждает точность на произвольных новых образцах.</p>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Wine / scikit-learn · локальная модель, CPU</span><a href="/docs">Документация API ↗</a></footer>
+  </main>
+</body>
+</html>
