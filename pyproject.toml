@@ -1,0 +1,41 @@
+[project]
+name = "wine-classifier"
+version = "0.1.0"
+description = "Учебный ML-сервис классификации Wine с браузерным интерфейсом"
+authors = [{name = "Dmitriy151"}]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "scikit-learn>=1.5,<2",
+    "joblib>=1.4,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+]
+
+[tool.poetry]
+packages = [{include = "wine_classifier", from = "src"}]
+include = [{path = "src/wine_classifier/static/*", format = ["sdist", "wheel"]}]
+
+[tool.poetry.group.dev.dependencies]
+ruff = "0.16.10"
+pytest = ">=8,<10"
+httpx = ">=0.27,<1"
+pre-commit = ">=4,<5"
+
+[project.scripts]
+wine-classifier = "wine_classifier.cli:main"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"
